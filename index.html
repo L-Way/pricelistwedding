@@ -2467,6 +2467,22 @@ var KAONE_SHEET_BACKUP = false;
           <textarea id="bkNote" placeholder="Contoh: family portrait wajib, request pose tertentu, dll."></textarea>
         </div>
 
+        <div class="izin-box" data-izin-grup>
+          <div class="izin-judul">Izin Publikasi</div>
+          <div class="form-field">
+            <label for="bkIzinFoto">Posting foto acara</label>
+            <select id="bkIzinFoto" data-izin="foto" required><option value="" disabled selected>Pilih jawaban</option><option value="Boleh">Boleh diposting</option><option value="Tidak boleh">Tidak boleh diposting</option></select>
+          </div>
+          <div class="form-field">
+            <label for="bkIzinRekam">Rekam video BTS saat acara</label>
+            <select id="bkIzinRekam" data-izin="rekam" required><option value="" disabled selected>Pilih jawaban</option><option value="Boleh">Boleh direkam</option><option value="Tidak boleh">Tidak boleh direkam</option></select>
+          </div>
+          <div class="form-field">
+            <label for="bkIzinPosting">Posting video BTS</label>
+            <select id="bkIzinPosting" data-izin="posting" required><option value="" disabled selected>Pilih jawaban</option><option value="Boleh">Boleh diposting</option><option value="Tidak boleh">Tidak boleh diposting</option></select>
+          </div>
+        </div>
+
         <div class="form-field">
           <label for="bkVoucher">Kode Voucher (Jika Ada)</label>
           <div class="voucher-row">
@@ -3697,6 +3713,9 @@ var KAONE_SHEET_BACKUP = false;
       +       '<div style="font-family:\'Marcellus\',serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#8A6A32;border-bottom:1px solid #E7D9BC;padding-bottom:8px;margin-bottom:12px;">Vendor &amp; Catatan</div>'
       +       '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px;"><span style="color:#8C8072;">IG Semua Vendor</span><span style="font-weight:500;text-align:right;max-width:420px;">' + escapeHtml(d.vendors || '-') + '</span></div>'
       +       '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px;"><span style="color:#8C8072;">Catatan Untuk Fotografer</span><span style="font-weight:500;text-align:right;max-width:420px;">' + escapeHtml(d.note || '-') + '</span></div>'
+      +       '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px;"><span style="color:#8C8072;">Posting Foto</span><span style="font-weight:500;text-align:right;max-width:420px;">' + escapeHtml(d.izinFoto || '-') + '</span></div>'
+      +       '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px;"><span style="color:#8C8072;">Rekam Video BTS</span><span style="font-weight:500;text-align:right;max-width:420px;">' + escapeHtml(d.izinRekamBts || '-') + '</span></div>'
+      +       '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px;"><span style="color:#8C8072;">Posting Video BTS</span><span style="font-weight:500;text-align:right;max-width:420px;">' + escapeHtml(d.izinPostingBts || '-') + '</span></div>'
       +     '</div>'
 
       +     '<div style="background:#FBF3E3;border:1px solid #E7D9BC;border-radius:8px;padding:22px 26px;margin:8px 0 8px;">'
@@ -3747,7 +3766,7 @@ var KAONE_SHEET_BACKUP = false;
     function parseBookingText(text){
       var data = {
         name:'', phone:'', pkgName:'', pkgPrice:0, addons:[], couple:'', igBride:'', igGroom:'', photoChoice:'-',
-        jenisAcara:'-', dateFormatted:'-', time:'', address:'', addressDetail:'', maps:'', concept:'', pengambilan:'-', ongkir:0, vendors:'', note:'', dp:0,
+        jenisAcara:'-', dateFormatted:'-', time:'', address:'', addressDetail:'', izinFoto:'', izinRekamBts:'', izinPostingBts:'', maps:'', concept:'', pengambilan:'-', ongkir:0, vendors:'', note:'', dp:0,
         subtotal:0, discount:0, voucherCode:'', total:0, remaining:0
       };
       text.split('\n').forEach(function(rawLine){
@@ -3791,6 +3810,9 @@ var KAONE_SHEET_BACKUP = false;
           case 'waktu': data.time = value; break;
           case 'alamat': data.address = value; break;
           case 'detail alamat': data.addressDetail = value; break;
+          case 'izin posting foto': data.izinFoto = value; break;
+          case 'izin rekam video bts': data.izinRekamBts = value; break;
+          case 'izin posting video bts': data.izinPostingBts = value; break;
           case 'maps': data.maps = value; break;
           case 'pengambilan hasil cetak':
             var pm = value.match(/^(Diantar|Dijemput)/i);
@@ -4022,6 +4044,9 @@ var KAONE_SHEET_BACKUP = false;
         '🧾 *Vendor & Catatan*',
         'IG Semua Vendor: ' + (d.vendors || '-'),
         'Catatan Untuk Fotografer: ' + (d.note || '-'),
+        'Izin Posting Foto: ' + (d.izinFoto || '-'),
+        'Izin Rekam Video BTS: ' + (d.izinRekamBts || '-'),
+        'Izin Posting Video BTS: ' + (d.izinPostingBts || '-'),
         '',
         '💰 *Rincian Biaya*',
         'Subtotal: ' + formatRupiah(d.subtotal)
@@ -4076,6 +4101,9 @@ var KAONE_SHEET_BACKUP = false;
         time: get('Waktu Acara'),
         address: get('Alamat'),
         addressDetail: get('Detail Alamat'),
+        izinFoto: get('Izin Posting Foto'),
+        izinRekamBts: get('Izin Rekam Video BTS'),
+        izinPostingBts: get('Izin Posting Video BTS'),
         maps: get('Maps'),
         pengambilan: get('Pengambilan Hasil Cetak') || '-',
         ongkir: num('Ongkir'),
@@ -4119,6 +4147,9 @@ var KAONE_SHEET_BACKUP = false;
       var concept = document.getElementById('bkConcept').value.trim();
       var vendors = tidyVendorHandles(document.getElementById('bkVendors').value);
       var note = document.getElementById('bkNote').value.trim();
+      var izinFoto = document.getElementById('bkIzinFoto').value;
+      var izinRekamBts = document.getElementById('bkIzinRekam').value;
+      var izinPostingBts = document.getElementById('bkIzinPosting').value;
       var dp = parseMoneyDigits(document.getElementById('bkDp').value);
       var photoChoiceEl = document.querySelector('input[name="bkPhotoChoice"]:checked');
       var photoChoice = photoChoiceEl ? photoChoiceEl.value : '-';
@@ -4147,7 +4178,7 @@ var KAONE_SHEET_BACKUP = false;
         pkgName: pkgName, pkgPrice: pkgPrice, addons: addons, addonText: addonText,
         couple: couple, igBride: igBride, igGroom: igGroom, photoChoice: photoChoice,
         jenisAcara: jenisAcara,
-        dateFormatted: dateFormatted, time: time, address: address, addressDetail: addressDetail, maps: maps, concept: concept,
+        dateFormatted: dateFormatted, time: time, address: address, addressDetail: addressDetail, izinFoto: izinFoto, izinRekamBts: izinRekamBts, izinPostingBts: izinPostingBts, maps: maps, concept: concept,
         pengambilan: pengambilan, ongkir: ongkir,
         vendors: vendors, note: note, dp: dp,
         subtotal: subtotal, discount: discount,
@@ -4276,6 +4307,9 @@ var KAONE_SHEET_BACKUP = false;
           konsepPakaian: data.concept,
           igVendor: data.vendors,
           catatan: data.note,
+          izinFoto: data.izinFoto || '',
+          izinRekamBts: data.izinRekamBts || '',
+          izinPostingBts: data.izinPostingBts || '',
           subtotal: data.subtotal,
           kodeVoucher: data.voucherCode,
           diskon: data.discount,
@@ -5138,5 +5172,28 @@ var KAONE_SHEET_BACKUP = false;
 })();
 </script>
 
+<style>
+.izin-box{margin:0 0 18px; padding:14px 14px 2px; border:1px solid rgba(176,141,82,.45); border-radius:14px; background:rgba(176,141,82,.08)}
+.izin-judul{font-weight:700; font-size:15px; margin-bottom:12px}
+</style>
+<script>
+/* Izin publikasi: kalau tidak boleh direkam, video BTS otomatis tidak boleh diposting */
+(function(){
+  function terap(g){
+    var r=g.querySelector('[data-izin="rekam"]'), p=g.querySelector('[data-izin="posting"]');
+    if(!r||!p) return;
+    var kotak=p.closest('.form-field, .field'), tampil=r.value==='Boleh';
+    if(r.value==='Tidak boleh'){ p.value='Tidak boleh'; p.dataset.otomatis='1'; }
+    else if(p.dataset.otomatis){ p.value=''; delete p.dataset.otomatis; }
+    p.required=tampil;
+    kotak.style.display=tampil?'':'none';
+  }
+  function semua(){ Array.prototype.forEach.call(document.querySelectorAll('[data-izin-grup]'),terap); }
+  document.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('[data-izin-grup]'); if(g) terap(g); });
+  document.addEventListener('reset',function(){ setTimeout(semua,0); },true);
+  semua();
+  window.addEventListener('load',function(){ setTimeout(semua,300); });
+})();
+</script>
 </body>
 </html>
